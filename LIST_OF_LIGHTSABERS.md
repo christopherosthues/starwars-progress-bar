@@ -77,6 +77,8 @@
   * ![Bultar Swan's lightsaber](icons/lightsabers/jedi/bultar_swan_1@2x.png)
 * **Burryaga's lightsaber**
   * ![Burryaga's lightsaber](icons/lightsabers/jedi/burryaga_1@2x.png)
+* **Cal Kestis's first lightsaber**
+  * ![Cal Kestis's first lightsaber](icons/lightsabers/jedi/cal_kestis_first_1@2x.png)
 * **Cal Kestis's second lightsaber**
   * ![Cal Kestis's second lightsaber](icons/lightsabers/jedi/cal_kestis_second_1@2x.png)
   * ![Cal Kestis's second lightsaber](icons/lightsabers/jedi/cal_kestis_second_2@2x.png)
