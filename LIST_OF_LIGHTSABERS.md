@@ -48,6 +48,9 @@
 * **Second Sister's (Trilla Suduri) lightsaber**
   * ![Second Sister's (Trilla Suduri) lightsaber](icons/lightsabers/sith/second_sister_1@2x.png)
   * ![Second Sister's (Trilla Suduri) lightsaber](icons/lightsabers/sith/second_sister_2@2x.png)
+* **Seventh Sister's lightsaber**
+  * ![Seventh Sister's lightsaber](icons/lightsabers/sith/seventh_sister_1@2x.png)
+  * ![Seventh Sister's lightsaber](icons/lightsabers/sith/seventh_sister_2@2x.png)
 
 ### Jedi Order
 

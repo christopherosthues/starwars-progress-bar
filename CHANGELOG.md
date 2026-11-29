@@ -8,7 +8,7 @@
 
 - Variants for Jar'Kai and Double-bladed lightsabers
 - Lightsaber hilt variants for Asajj Ventress, Inquisitors and Pong Krell
-- Sith lightsabers of Dark Rey and Eleventh Brother
+- Sith lightsabers of Dark Rey, Eleventh Brother and Seventh Sister
 - Jedi lightsabers of Adi Gallia, Agen Kolar, Bultar Swan, Burryaga, Cal Kestis, Cere Junda, Eeth Koth, Even Piell, Jaro Tapal, Oppo Rancisis, Saesee Tiin, Stass Allie and Tenel Ka Djo
 
 ### Fixed
