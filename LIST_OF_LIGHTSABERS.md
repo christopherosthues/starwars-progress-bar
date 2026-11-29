@@ -97,6 +97,8 @@
   * ![Depa Billaba's lightsaber](icons/lightsabers/jedi/depa_billaba_1@2x.png)
 * **Eeth Koth's lightsaber**
   * ![Eeth Koth's lightsaber](icons/lightsabers/jedi/eeth_koth_1@2x.png)
+* **Eno Cordova's lightsaber**
+  * ![Eno Cordova's lightsaber](icons/lightsabers/jedi/eno_cordova_1@2x.png)
 * **Even Piell's lightsaber**
   * ![Even Piell's lightsaber](icons/lightsabers/jedi/even_piell_1@2x.png)
 * **Ezra Bridger's first lightsaber**
