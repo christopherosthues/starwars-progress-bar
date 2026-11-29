@@ -654,6 +654,69 @@
                 },
                 {
                     "type": "Lightsabers",
+                    "id": "third_sister",
+                    "velocity": 3,
+                    "isJarKai": false,
+                    "defaultVariant": 0,
+                    "variants": [
+                        [{"lightsaberId": 1, "bladeId": 0}, {"lightsaberId": 1, "bladeId": 1}],
+                        [{"lightsaberId": 1, "bladeId": 0}],
+                        [{"lightsaberId": 1, "bladeId": 1}],
+                        [{"lightsaberId": 2, "bladeId": 0}, {"lightsaberId": 2, "bladeId": 1}],
+                        [{"lightsaberId": 2, "bladeId": 0}],
+                        [{"lightsaberId": 2, "bladeId": 1}]
+                    ],
+                    "lightsabers": [
+                        {
+                            "id": 1,
+                            "isDoubleBladed": true,
+                            "yShift": 0,
+                            "blades": [
+                                {
+                                    "bladeColor": "red",
+                                    "isShoto": false,
+                                    "isForward": false,
+                                    "bladeSize": 4,
+                                    "xBlade": 1,
+                                    "yBlade": 8
+                                },
+                                {
+                                    "bladeColor": "red",
+                                    "isShoto": false,
+                                    "isForward": true,
+                                    "bladeSize": 4,
+                                    "xBlade": -1,
+                                    "yBlade": 8
+                                }
+                            ]
+                        },
+                        {
+                            "id": 2,
+                            "isDoubleBladed": true,
+                            "yShift": 4,
+                            "blades": [
+                                {
+                                    "bladeColor": "red",
+                                    "isShoto": false,
+                                    "isForward": false,
+                                    "bladeSize": 4,
+                                    "xBlade": 1,
+                                    "yBlade": 0
+                                },
+                                {
+                                    "bladeColor": "red",
+                                    "isShoto": false,
+                                    "isForward": true,
+                                    "bladeSize": 4,
+                                    "xBlade": -1,
+                                    "yBlade": 0
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "Lightsabers",
                     "id": "fifth_brother",
                     "velocity": 3,
                     "isJarKai": false,

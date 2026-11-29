@@ -54,6 +54,9 @@
 * **Seventh Sister's lightsaber**
   * ![Seventh Sister's lightsaber](icons/lightsabers/sith/seventh_sister_1@2x.png)
   * ![Seventh Sister's lightsaber](icons/lightsabers/sith/seventh_sister_2@2x.png)
+* **Third Sister's (Reva Sevander) lightsaber**
+  * ![Third Sister's (Reva Sevander) lightsaber](icons/lightsabers/sith/third_sister_1@2x.png)
+  * ![Third Sister's (Reva Sevander) lightsaber](icons/lightsabers/sith/third_sister_2@2x.png)
 
 ### Jedi Order
 
