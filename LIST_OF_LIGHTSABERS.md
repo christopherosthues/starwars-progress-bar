@@ -37,6 +37,9 @@
 * **First Brother's (Marrok) lightsaber**
   * ![First Brother's (Marrok) lightsaber](icons/lightsabers/sith/first_brother_1@2x.png)
   * ![First Brother's (Marrok) lightsaber](icons/lightsabers/sith/first_brother_2@2x.png)
+* **Fourth Sister's lightsaber**
+  * ![Fourth Sister's lightsaber](icons/lightsabers/sith/fourth_sister_1@2x.png)
+  * ![Fourth Sister's lightsaber](icons/lightsabers/sith/fourth_sister_2@2x.png)
 * **Grand Inquisitor's lightsaber**
   * ![Grand Inquisitor's lightsaber](icons/lightsabers/sith/grand_inquisitor_1@2x.png)
   * ![Grand Inquisitor's lightsaber](icons/lightsabers/sith/grand_inquisitor_2@2x.png)
