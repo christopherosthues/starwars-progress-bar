@@ -17,7 +17,7 @@ with you!
 
 <h3>Features</h3>
 <ul>
-  <li>Support of over 150 vehicles and more than 20 lightsabers from the Star Wars movies, TV series, books and comics from the canon and legends</li>
+  <li>Support of over 150 vehicles and more than 70 lightsabers from the Star Wars movies, TV series, books and comics from the canon and legends</li>
   <li>Configurable via the settings (<kbd>Settings/Preferences</kbd> > <kbd>Appearance &amp; Behavior</kbd> > <kbd>Star Wars Progress Bar</kbd>)</li>
   <ul>
     <li>Selection of specific vehicles and lightsabers</li>
