@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-01
+
 ### Added
 
 - Variants for Jar'Kai and Double-bladed lightsabers
@@ -284,7 +286,8 @@
 - Initial release
 - Progress bar with vehicles from Star Wars
 
-[Unreleased]: https://github.com/christopherosthues/starwars-progress-bar/compare/v3.0.1...HEAD
+[Unreleased]: https://github.com/christopherosthues/starwars-progress-bar/compare/v3.1.0...HEAD
+[3.1.0]: https://github.com/christopherosthues/starwars-progress-bar/compare/v3.0.1...v3.1.0
 [3.0.1]: https://github.com/christopherosthues/starwars-progress-bar/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/christopherosthues/starwars-progress-bar/compare/v2.1.0...v3.0.0
 [2.1.0]: https://github.com/christopherosthues/starwars-progress-bar/compare/v2.0.0...v2.1.0
