@@ -17,7 +17,8 @@ internal object LightsaberLayoutCalculator {
      * saber referenced by the variant, in first-appearance order. A saber whose variant entries
      * select both blades is rendered as a double-bladed lightsaber: centered when the blades point
      * in opposite directions, at the bar edge matching their direction otherwise; all other sabers
-     * are placed at the bar edges by their selected blade's direction.
+     * are placed at the bar edges by their selected blade's direction. A centered double-bladed saber
+     * whose hilt does not fit (or is hidden) falls back to rendering only its forward blade without a hilt.
      */
     fun compute(
         lightsabers: Lightsabers,
@@ -52,15 +53,24 @@ internal object LightsaberLayoutCalculator {
 
                 if (direction == null) {
                     val maxBladeLength = (width - iconWidth) / 2
-                    computeDoubleBladedLayout(
-                        saber,
-                        maxBladeLength,
-                        maxBladeLength + iconWidth,
-                        width - iconWidth,
-                        width,
-                        amountFull,
-                        showIcon && maxBladeLength >= iconWidth,
-                    )
+                    if (showIcon && maxBladeLength >= iconWidth) {
+                        computeDoubleBladedLayout(
+                            saber,
+                            maxBladeLength,
+                            maxBladeLength + iconWidth,
+                            width - iconWidth,
+                            width,
+                            amountFull,
+                        )
+                    } else {
+                        // Hilt does not fit (or is hidden): render the forward blade without a hilt instead of
+                        // leaving an empty gap where the centered hilt would be.
+                        val forwardBlade = saber.blades.firstOrNull { it.isForward } ?: saber.blades[0]
+                        LightsaberLayout(
+                            listOf(computeNoHiltBladeGeometry(forwardBlade, saber, width, amountFull)),
+                            null,
+                        )
+                    }
                 } else {
                     computeEdgeDoubleBladedLayout(
                         saber,
@@ -285,7 +295,6 @@ internal object LightsaberLayoutCalculator {
         maxBladeWidth: Int,
         width: Int,
         amountFull: Int,
-        showHilt: Boolean = true,
     ): LightsaberLayout {
         val leftBlade = lightsaber.blades[0]
         val rightBlade = lightsaber.blades[1]
@@ -314,7 +323,7 @@ internal object LightsaberLayoutCalculator {
                     borderWidth = rightBorderWidth.roundToInt(),
                 ),
             ),
-            if (showHilt) HiltGeometry(hiltX, JBUIScale.scale(lightsaber.yShift)) else null,
+            HiltGeometry(hiltX, JBUIScale.scale(lightsaber.yShift)),
         )
     }
 

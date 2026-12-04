@@ -109,6 +109,7 @@ complexity:
     ignoredLabels: []
   LargeClass:
     active: true
+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/jvmUnitTest/**', '**/jsTest/**', '**/iosTest/**']
     allowedLines: 600
   LongMethod:
     active: true
