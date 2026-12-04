@@ -301,7 +301,7 @@ internal class LightsaberLayoutCalculatorTests {
     }
 
     @Test
-    fun `compute should render left blade variant backward without hilt when icon is not shown`() {
+    fun `compute should render lone backward blade variant as forward blade without hilt when icon is not shown`() {
         val result = LightsaberLayoutCalculator.compute(
             doubleBladedVariantEntity(),
             selectedVariantIndex = 1,
@@ -313,7 +313,7 @@ internal class LightsaberLayoutCalculatorTests {
 
         val expectedBlade = BladeGeometry(
             blade(xBlade = 1, yBlade = 2, bladeSize = 8, isForward = false),
-            x = 320,
+            x = 0,
             y = 5,
             width = 80,
             height = 8,
@@ -322,6 +322,95 @@ internal class LightsaberLayoutCalculatorTests {
         )
 
         assertEquals(LightsaberLayout(listOf(expectedBlade), null), result.single())
+    }
+
+    @Test
+    fun `compute should render full double blade variant with both blades backward as forward blades without hilt`() {
+        val entity = Lightsabers(
+            "1",
+            1f,
+            false,
+            listOf(
+                lightsaber(
+                    1,
+                    isDoubleBladed = true,
+                    yShift = 3,
+                    blade(xBlade = 1, yBlade = 2, bladeSize = 8, isForward = false),
+                    blade(xBlade = 1, yBlade = 4, bladeSize = 8, isForward = false),
+                ),
+            ),
+            variants = listOf(
+                listOf(CombinedId(1, 0), CombinedId(1, 1)),
+            ),
+        )
+
+        val result = LightsaberLayoutCalculator.compute(
+            entity,
+            selectedVariantIndex = 0,
+            iconWidths = listOf(100),
+            width = 400,
+            amountFull = 80,
+            showIcon = false,
+        )
+
+        val firstBlade = BladeGeometry(
+            blade(xBlade = 1, yBlade = 2, bladeSize = 8, isForward = false),
+            x = 0,
+            y = 5,
+            width = 80,
+            height = 8,
+            borderX = 0,
+            borderWidth = 400,
+        )
+        val secondBlade = BladeGeometry(
+            blade(xBlade = 1, yBlade = 4, bladeSize = 8, isForward = false),
+            x = 0,
+            y = 7,
+            width = 80,
+            height = 8,
+            borderX = 0,
+            borderWidth = 400,
+        )
+
+        assertEquals(LightsaberLayout(listOf(firstBlade, secondBlade), null), result.single())
+    }
+
+    @Test
+    fun `compute should keep jar kai forward and backward blade directions without hilt when icon is not shown`() {
+        val result = LightsaberLayoutCalculator.compute(
+            jarKaiVariantEntity(),
+            selectedVariantIndex = 0,
+            iconWidths = listOf(100, 50),
+            width = 400,
+            amountFull = 80,
+            showIcon = false,
+        )
+
+        val forwardBlade = BladeGeometry(
+            blade(xBlade = 50, yBlade = 2, bladeSize = 8),
+            x = 0,
+            y = 5,
+            width = 80,
+            height = 8,
+            borderX = 0,
+            borderWidth = 400,
+        )
+        val backwardBlade = BladeGeometry(
+            blade(xBlade = 50, yBlade = 2, bladeSize = 8, isForward = false),
+            x = 320,
+            y = 3,
+            width = 80,
+            height = 8,
+            borderX = 0,
+            borderWidth = 400,
+        )
+
+        val expectedLayouts = listOf(
+            LightsaberLayout(listOf(forwardBlade), null),
+            LightsaberLayout(listOf(backwardBlade), null),
+        )
+
+        assertEquals(expectedLayouts, result)
     }
 
     @Test

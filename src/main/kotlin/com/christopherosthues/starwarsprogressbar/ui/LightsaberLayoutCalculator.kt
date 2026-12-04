@@ -19,6 +19,9 @@ internal object LightsaberLayoutCalculator {
      * in opposite directions, at the bar edge matching their direction otherwise; all other sabers
      * are placed at the bar edges by their selected blade's direction. A centered double-bladed saber
      * whose hilt does not fit (or is hidden) falls back to rendering only its forward blade without a hilt.
+     * A lone backward blade (no forward blade anywhere in the variant) renders as a forward blade when no
+     * hilt is shown, so it does not sit at the right edge of an otherwise empty bar; Jar'Kai pairs with both
+     * directions keep their layout.
      */
     fun compute(
         lightsabers: Lightsabers,
@@ -33,14 +36,12 @@ internal object LightsaberLayoutCalculator {
         // Group the variant's CombinedIds per saber; first-appearance order is preserved.
         val sabersInVariant = variant.groupBy { it.lightsaberId }
 
+        // Lone backward blades (no forward blade anywhere in the variant) render as forward blades when no hilt
+        // is shown; Jar'Kai pairs with both directions keep their layout.
+        val renderBackwardAsForward = !hasForwardBlade(lightsabers, sabersInVariant)
+
         // Sabers whose hilt sits at a bar edge reserve their icon space so blades stop at the other hilt's emitter
-        val (maxLeftIconWidth, maxRightIconWidth) = computeMaxIconWidths(
-            sabersInVariant.asSequence().mapNotNull { (lightsaberId, combinedIds) ->
-                val saber = lightsabers.lightsabers.getOrNull(lightsaberId - 1) ?: lightsabers.lightsabers.first()
-                val iconWidth = iconWidths.getOrNull(lightsaberId - 1) ?: iconWidths.first()
-                hiltEdge(saber, combinedIds)?.let { edge -> edge to iconWidth }
-            },
-        )
+        val (maxLeftIconWidth, maxRightIconWidth) = computeMaxIconWidths(lightsabers, sabersInVariant, iconWidths)
 
         return sabersInVariant.map { (lightsaberId, combinedIds) ->
             val saber = lightsabers.lightsabers.getOrNull(lightsaberId - 1) ?: lightsabers.lightsabers.first()
@@ -79,6 +80,7 @@ internal object LightsaberLayoutCalculator {
                         width,
                         amountFull,
                         showIcon,
+                        renderBackwardAsForward,
                         maxLeftIconWidth,
                         maxRightIconWidth,
                     )
@@ -91,6 +93,7 @@ internal object LightsaberLayoutCalculator {
                     width,
                     amountFull,
                     showIcon,
+                    renderBackwardAsForward,
                     maxLeftIconWidth,
                     maxRightIconWidth,
                 )
@@ -109,6 +112,16 @@ internal object LightsaberLayoutCalculator {
      */
     private fun selectedBlades(saber: Lightsaber, combinedIds: List<CombinedId>): List<Blade> =
         combinedIds.map { saber.blades.getOrNull(it.bladeId) ?: saber.blades.first() }
+
+    /**
+     * Checks whether any of the variant's selected blades is forward. A lone backward blade (no forward blade in the
+     * variant) renders as a forward blade when no hilt is shown; Jar'Kai pairs with both directions keep their layout.
+     */
+    private fun hasForwardBlade(lightsabers: Lightsabers, sabersInVariant: Map<Int, List<CombinedId>>): Boolean =
+        sabersInVariant.any { (lightsaberId, combinedIds) ->
+            val saber = lightsabers.lightsabers.getOrNull(lightsaberId - 1) ?: lightsabers.lightsabers.first()
+            selectedBlades(saber, combinedIds).any { it.isForward }
+        }
 
     /**
      * Determines which bar edge a saber's hilt sits on for its selected variant entries. Forward blades place the
@@ -131,6 +144,7 @@ internal object LightsaberLayoutCalculator {
         width: Int,
         amountFull: Int,
         showIcon: Boolean,
+        renderBackwardAsForward: Boolean,
         maxBladeLength: Int,
         hiltX: Int,
     ): LightsaberLayout {
@@ -155,7 +169,7 @@ internal object LightsaberLayoutCalculator {
         } else {
             // No hilt when the icon is hidden or does not fit; blade geometry keeps full bar width
             LightsaberLayout(
-                listOf(computeNoHiltBladeGeometry(blade, lightsaber, width, amountFull)),
+                listOf(computeNoHiltBladeGeometry(blade, lightsaber, width, amountFull, renderBackwardAsForward)),
                 null,
             )
         }
@@ -168,6 +182,7 @@ internal object LightsaberLayoutCalculator {
         width: Int,
         amountFull: Int,
         showIcon: Boolean,
+        renderBackwardAsForward: Boolean,
         maxLeftIconWidth: Int = 0,
         maxRightIconWidth: Int = 0,
     ): LightsaberLayout {
@@ -189,6 +204,7 @@ internal object LightsaberLayoutCalculator {
             width,
             amountFull,
             showIcon,
+            renderBackwardAsForward,
             singleBladeLength,
             hiltX,
         )
@@ -206,6 +222,7 @@ internal object LightsaberLayoutCalculator {
         width: Int,
         amountFull: Int,
         showIcon: Boolean,
+        renderBackwardAsForward: Boolean,
         maxLeftIconWidth: Int,
         maxRightIconWidth: Int,
     ): LightsaberLayout {
@@ -226,6 +243,7 @@ internal object LightsaberLayoutCalculator {
                 width,
                 amountFull,
                 showIcon,
+                renderBackwardAsForward,
                 singleBladeLength,
                 hiltX,
             )
@@ -255,8 +273,9 @@ internal object LightsaberLayoutCalculator {
         lightsaber: Lightsaber,
         width: Int,
         amountFull: Int,
+        renderBackwardAsForward: Boolean = false,
     ): BladeGeometry {
-        val isLeftSide = blade.isForward
+        val isLeftSide = blade.isForward || renderBackwardAsForward
         val maxBladeWidth = if (blade.isShoto) width / 2 else width
         val bladeWidth = if (blade.isShoto) amountFull / 2 else amountFull
 
@@ -327,7 +346,17 @@ internal object LightsaberLayoutCalculator {
         )
     }
 
-    private fun computeMaxIconWidths(entries: Sequence<Pair<Boolean, Int>>): Pair<Int, Int> {
+    private fun computeMaxIconWidths(
+        lightsabers: Lightsabers,
+        sabersInVariant: Map<Int, List<CombinedId>>,
+        iconWidths: List<Int>,
+    ): Pair<Int, Int> {
+        val entries = sabersInVariant.asSequence().mapNotNull { (lightsaberId, combinedIds) ->
+            val saber = lightsabers.lightsabers.getOrNull(lightsaberId - 1) ?: lightsabers.lightsabers.first()
+            val iconWidth = iconWidths.getOrNull(lightsaberId - 1) ?: iconWidths.first()
+            hiltEdge(saber, combinedIds)?.let { edge -> edge to iconWidth }
+        }
+
         val (forward, backward) = entries.toList().partition { it.first }
         val forwardMax = forward.map { it.second }.maxOfOrNull { it } ?: 0
         val backwardMax = backward.map { it.second }.maxOfOrNull { it } ?: 0

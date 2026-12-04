@@ -11,6 +11,7 @@
 ### Fixed
 
 - Double-bladed lightsabers with both blades selected no longer leave an empty gap in the middle when their icon is too large to display; they now render as a forward blade without hilt
+- Lone backward lightsaber blades (no forward blade in the selected variant) no longer sit at the right edge of the progress bar when their icon is not shown; they now render as forward blades
 - Fix hilt minimum display width
 
 ## [3.1.0] - 2026-12-01
