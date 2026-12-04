@@ -23,7 +23,7 @@ import javax.swing.JProgressBar
 
 private const val HORIZONTAL_GAP = 10
 private const val MINIMUM_PREVIEW_WIDTH = 10
-private const val MAXIMUM_PREVIEW_WIDTH = 750
+private const val MAXIMUM_PREVIEW_WIDTH = 600
 
 internal class PreviewPanel(private val starWarsState: StarWarsState) :
     JTitledPanel(StarWarsBundle.message(BundleConstants.PREVIEW_TITLE)) {
