@@ -11,16 +11,19 @@ import com.christopherosthues.starwarsprogressbar.ui.StarWarsProgressBarUI
 import com.intellij.icons.AllIcons
 import com.intellij.openapi.ui.LabeledComponent
 import com.intellij.ui.components.JBSlider
+import com.intellij.util.ui.JBUI
 import java.awt.BorderLayout
+import java.awt.Dimension
 import java.awt.GridBagConstraints
 import java.awt.GridBagLayout
-import java.awt.GridLayout
 import javax.swing.JButton
 import javax.swing.JComponent
 import javax.swing.JPanel
 import javax.swing.JProgressBar
 
 private const val HORIZONTAL_GAP = 10
+private const val MINIMUM_PREVIEW_WIDTH = 10
+private const val MAXIMUM_PREVIEW_WIDTH = 750
 
 internal class PreviewPanel(private val starWarsState: StarWarsState) :
     JTitledPanel(StarWarsBundle.message(BundleConstants.PREVIEW_TITLE)) {
@@ -31,8 +34,11 @@ internal class PreviewPanel(private val starWarsState: StarWarsState) :
     private var indeterminateProgressBar: JProgressBar
     private val indeterminateProgressBarUI: StarWarsProgressBarUI = StarWarsProgressBarUI { starWarsState }
 
+    private lateinit var progressBarPanel: JPanel
+    private val widthSlider = JBSlider(MINIMUM_PREVIEW_WIDTH, MAXIMUM_PREVIEW_WIDTH, MAXIMUM_PREVIEW_WIDTH)
+
     init {
-        val progressBarPanel = JPanel(GridLayout(2, 2, HORIZONTAL_GAP, 0))
+        progressBarPanel = JPanel(GridBagLayout())
         layout = GridBagLayout()
 
         val previewButton = JButton(AllIcons.Actions.Refresh)
@@ -62,20 +68,25 @@ internal class PreviewPanel(private val starWarsState: StarWarsState) :
             StarWarsBundle.message(BundleConstants.DETERMINATE),
             BorderLayout.NORTH,
         )
-        progressBarPanel.add(determinateProgressBarContainer)
+        progressBarPanel.add(determinateProgressBarContainer, createCellConstraints(0, 0))
+
         indeterminateProgressBarContainer = LabeledComponent.create(
             indeterminateProgressBar,
             StarWarsBundle.message(BundleConstants.INDETERMINATE),
             BorderLayout.NORTH,
         )
-        progressBarPanel.add(indeterminateProgressBarContainer)
+        progressBarPanel.add(indeterminateProgressBarContainer, createCellConstraints(1, 0))
 
         val determinateSlider = JBSlider(0, 100, 50)
         determinateSlider.addChangeListener {
             determinateProgressBar.value = determinateSlider.value
         }
+        progressBarPanel.add(determinateSlider, createCellConstraints(0, 1))
 
-        progressBarPanel.add(determinateSlider)
+        widthSlider.addChangeListener { updatePreviewWidth() }
+        progressBarPanel.add(widthSlider, createCellConstraints(1, 1))
+
+        updatePreviewWidth()
 
         val gridBagConstraints2 = GridBagConstraints()
         gridBagConstraints2.gridy = 1
@@ -84,6 +95,26 @@ internal class PreviewPanel(private val starWarsState: StarWarsState) :
         gridBagConstraints2.weighty = 1.0
         gridBagConstraints2.anchor = GridBagConstraints.EAST
         add(progressBarPanel, gridBagConstraints2)
+    }
+
+    private fun createCellConstraints(column: Int, row: Int): GridBagConstraints {
+        val constraints = GridBagConstraints()
+        constraints.gridx = column
+        constraints.gridy = row
+        constraints.fill = if (row == 0) GridBagConstraints.NONE else GridBagConstraints.HORIZONTAL
+        constraints.anchor = if (row == 0) GridBagConstraints.WEST else GridBagConstraints.CENTER
+        constraints.weightx = 1.0
+        constraints.insets = if (column == 1) JBUI.insetsLeft(HORIZONTAL_GAP) else JBUI.emptyInsets()
+        return constraints
+    }
+
+    private fun updatePreviewWidth() {
+        val width = widthSlider.value
+        val determinateHeight = determinateProgressBarContainer.preferredSize.height
+        val indeterminateHeight = indeterminateProgressBarContainer.preferredSize.height
+        determinateProgressBarContainer.preferredSize = Dimension(width, determinateHeight)
+        indeterminateProgressBarContainer.preferredSize = Dimension(width, indeterminateHeight)
+        progressBarPanel.revalidate()
     }
 
     private fun setProgressBarUI(enabledVehicles: Map<String, Boolean>?, enabledLightsabers: Map<String, Boolean>?) {

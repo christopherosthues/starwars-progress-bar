@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Progress bar width slider in the settings preview to test and preview narrow progress bars
+
 ### Fixed
 
 - Fix hilt minimum display width
