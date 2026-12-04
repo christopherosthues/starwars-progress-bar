@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Fix hilt minimum display width
+
 ## [3.1.0] - 2026-12-01
 
 ### Added

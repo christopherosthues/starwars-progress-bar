@@ -51,14 +51,15 @@ internal object LightsaberLayoutCalculator {
                 val direction = hiltEdge(saber, combinedIds)
 
                 if (direction == null) {
+                    val maxBladeLength = (width - iconWidth) / 2
                     computeDoubleBladedLayout(
                         saber,
-                        (width - iconWidth) / 2,
-                        (width - iconWidth) / 2 + iconWidth,
+                        maxBladeLength,
+                        maxBladeLength + iconWidth,
                         width - iconWidth,
                         width,
                         amountFull,
-                        showIcon && width >= iconWidth,
+                        showIcon && maxBladeLength >= iconWidth,
                     )
                 } else {
                     computeEdgeDoubleBladedLayout(
@@ -125,7 +126,7 @@ internal object LightsaberLayoutCalculator {
     ): LightsaberLayout {
         val isLeftSide = blade.isForward
 
-        return if (showIcon && width >= iconWidth) {
+        return if (showIcon && maxBladeLength >= iconWidth) {
             val maxBladeWidth = maxBladeLength + abs(JBUIScale.scale(blade.xBlade))
             val bladeWidth = computeBladeWidth(amountFull, maxBladeWidth, width, blade.isShoto)
             val borderWidth = computeBorderWidth(maxBladeWidth, blade.isShoto)

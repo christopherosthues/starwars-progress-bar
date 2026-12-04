@@ -227,6 +227,32 @@ internal class LightsaberLayoutCalculatorTests {
     }
 
     @Test
+    fun `compute should return no hilt geometry when max blade length is smaller than icon width`() {
+        val saber = lightsaber(1, isDoubleBladed = false, yShift = 3, blade(xBlade = 200, yBlade = 2, bladeSize = 8))
+
+        val result = LightsaberLayoutCalculator.compute(
+            Lightsabers("1", 1f, false, listOf(saber)),
+            selectedVariantIndex = 0,
+            iconWidths = listOf(100),
+            width = 150,
+            amountFull = 30,
+            showIcon = true,
+        )
+
+        val expectedBlade = BladeGeometry(
+            blade(xBlade = 200, yBlade = 2, bladeSize = 8),
+            x = 0,
+            y = 5,
+            width = 30,
+            height = 8,
+            borderX = 0,
+            borderWidth = 150,
+        )
+
+        assertEquals(LightsaberLayout(listOf(expectedBlade), null), result.single())
+    }
+
+    @Test
     fun `compute should render left blade variant backward without hilt when icon is not shown`() {
         val result = LightsaberLayoutCalculator.compute(
             doubleBladedVariantEntity(),
