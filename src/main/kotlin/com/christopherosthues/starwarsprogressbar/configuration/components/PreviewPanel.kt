@@ -34,11 +34,10 @@ internal class PreviewPanel(private val starWarsState: StarWarsState) :
     private var indeterminateProgressBar: JProgressBar
     private val indeterminateProgressBarUI: StarWarsProgressBarUI = StarWarsProgressBarUI { starWarsState }
 
-    private lateinit var progressBarPanel: JPanel
+    private var progressBarPanel: JPanel = JPanel(GridBagLayout())
     private val widthSlider = JBSlider(MINIMUM_PREVIEW_WIDTH, MAXIMUM_PREVIEW_WIDTH, MAXIMUM_PREVIEW_WIDTH)
 
     init {
-        progressBarPanel = JPanel(GridBagLayout())
         layout = GridBagLayout()
 
         val previewButton = JButton(AllIcons.Actions.Refresh)
