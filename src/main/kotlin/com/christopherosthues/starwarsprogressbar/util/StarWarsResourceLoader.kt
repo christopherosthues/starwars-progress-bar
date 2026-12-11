@@ -40,7 +40,7 @@ internal object StarWarsResourceLoader {
     private const val MAXIMUM_CACHE_SIZE = 100L
     private const val SCALED_ICON_SIZE = 16
     private const val ICON_SIZE = 32
-    private const val EMPTY_FACTIONS_JSON_DATA = "{\"lightsabers\": [],\"vehicles\": []}"
+    private const val EMPTY_FACTIONS_JSON_DATA = """{"lightsabers": [],"vehicles": []}"""
 
     private val cache: Cache<String, Icon> = CacheBuilder.newBuilder().maximumSize(MAXIMUM_CACHE_SIZE).build()
 

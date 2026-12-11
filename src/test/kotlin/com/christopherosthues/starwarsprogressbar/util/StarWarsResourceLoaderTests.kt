@@ -926,7 +926,7 @@ internal class StarWarsResourceLoaderTests {
 
     private val pluginIconPath = "/META-INF/pluginIcon.svg"
     private val factionFileName = "json/factions.json"
-    private val emptyFactionsJson = "{\"lightsabers\": [],\"vehicles\": []}"
+    private val emptyFactionsJson = """{"lightsabers": [],"vehicles": []}"""
     private val scaledIconSize = 16
     private val width = 10
     private val height = 10
